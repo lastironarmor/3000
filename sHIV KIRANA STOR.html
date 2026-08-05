@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Kirana Store - Online Grocery & Supermarket</title>
+    <style>
+        :root {
+            --primary-color: #131921;
+            --secondary-color: #232f3e;
+            --accent-color: #febd69;
+            --btn-color: #ffd814;
+            --btn-hover: #f7ca00;
+            --text-dark: #0f1111;
+            --price-color: #B12704;
+            --bg-light: #eaeded;
+            --success-color: #007600;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 10px;
+            color: #ccc;
+        }
+
+        .search-bar {
+            display: flex;
+            flex: 1;
+            max-width: 600px;
+            margin: 0 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-bar button {
+            background-color: var(--accent-color);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .cart-icon {
+            cursor: pointer;
+            position: relative;
+            font-size: 16px;
+            background: #374151;
+            padding: 8px 15px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .cart-icon:hover {
+            background: #4b5563;
+        }
+
+        .cart-count {
+            background-color: var(--accent-color);
+            color: #000;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-size: 12px;
+            display: inline-block;
+        }
+
+        /* Bounce Animation for Cart Count */
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        .bounce {
+            animation: bounce 0.3s ease;
+        }
+
+        /* Navigation Strip */
+        .sub-nav {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 8px 20px;
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .sub-nav span {
+            cursor: pointer;
+            white-space: nowrap;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .sub-nav span:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--accent-color);
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1400&q=80');
+            height: 320px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-banner h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero-banner p {
+            font-size: 18px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 6px 15px;
+            border-radius: 20px;
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-size: 22px;
+            color: #111;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 4px;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 10px 0 5px 0;
+            color: #007185;
+        }
+
+        .product-weight {
+            font-size: 12px;
+            color: #565959;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--price-color);
+            margin-bottom: 10px;
+        }
+
+        .buy-btn {
+            background-color: var(--btn-color);
+            border: 1px solid #fcd200;
+            padding: 8px 12px;
+            width: 100%;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .buy-btn:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .buy-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Toast Notification Box */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #232f3e;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 12px;
+            position: fixed;
+            z-index: 3000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        #toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        @keyframes fadein {
+            from { bottom: 0; opacity: 0; }
+            to { bottom: 30px; opacity: 1; }
+        }
+
+        @keyframes fadeout {
+            from { bottom: 30px; opacity: 1; }
+            to { bottom: 0; opacity: 0; }
+        }
+
+        /* Flying Image Animation Element */
+        .flying-img {
+            position: fixed;
+            z-index: 9999;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Modal Background */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 550px;
+            border-radius: 8px;
+            padding: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalPop 0.3s ease;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+            color: #555;
+            transition: color 0.2s;
+        }
+
+        .close-btn:hover {
+            color: #000;
+        }
+
+        .cart-items-list {
+            margin-bottom: 15px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f3f4;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .qty-btn {
+            background: #fff;
+            border: 1px solid #ccc;
+            width: 24px;
+            height: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .qty-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .cart-total {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: right;
+            margin: 15px 0;
+        }
+
+        /* Checkout Form Styling */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--secondary-color);
+        }
+
+        .cod-badge {
+            background: #e7f4e4;
+            color: #137333;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+            border: 1px solid #ceead6;
+        }
+
+        .action-btn {
+            background-color: #ffd814;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #f7ca00;
+        }
+
+        /* Invoice Styles */
+        .invoice-box {
+            background: #fff;
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .invoice-header {
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed #ccc;
+            padding-bottom: 10px;
+        }
+
+        .invoice-header h2 {
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .invoice-details {
+            margin-bottom: 15px;
+        }
+
+        .invoice-details p {
+            margin: 3px 0;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        .invoice-table th, .invoice-table td {
+            border: 1px solid #ddd;
+            padding: 8px 10px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        .invoice-table th {
+            background-color: #f1f3f4;
+        }
+
+        .invoice-total {
+            text-align: right;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .print-download-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Footer Styles */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-area">
+            <div class="logo">Shiv Kirana</div>
+            <span class="tagline">Supermarket & Grocery</span>
+        </div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search dal, rice, atta, oil..." onkeyup="filterProducts()">
+            <button>🔍</button>
+        </div>
+        <div class="header-actions">
+            <div class="cart-icon" id="cartIcon" onclick="openCartModal()">
+                🛒 Cart <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub Navigation Category Filter -->
+    <div class="sub-nav">
+        <span onclick="filterCategory('All')">All Products</span>
+        <span onclick="filterCategory('Dal')">Dal & Grains</span>
+        <span onclick="filterCategory('Oil')">Oil & Spices</span>
+        <span onclick="filterCategory('Snacks')">Snacks & Beverages</span>
+        <span onclick="filterCategory('Household')">Household Needs</span>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+        <h1>Fresh Groceries, Delivered to Your Doorstep!</h1>
+        <p>100% Purity Guaranteed • <strong>Cash on Delivery (COD) Available</strong></p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="main-container">
+        <div class="section-header">
+            <h2 id="categoryTitle">Popular Groceries</h2>
+        </div>
+        
+        <div class="product-grid" id="productGrid">
+            <!-- Dynamic Products -->
+        </div>
+    </div>
+
+    <!-- Toast Notification Box -->
+    <div id="toast">Product added to cart successfully!</div>
+
+    <!-- Cart / Checkout / Invoice Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Your Shopping Cart</h3>
+                <span class="close-btn" onclick="closeCartModal()">&times;</span>
+            </div>
+            
+            <!-- 1. Cart View -->
+            <div id="cartBody">
+                <div class="cart-items-list" id="cartItemsList"></div>
+                <div class="cart-total" id="cartTotalDisplay">Total Amount: ₹0</div>
+                <button class="action-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+
+            <!-- 2. Checkout Form View -->
+            <div id="checkoutBody" style="display: none;">
+                <div class="cod-badge">💵 Payment Mode: Cash on Delivery (COD Available)</div>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="custName" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="text" id="custPhone" placeholder="10-digit mobile number">
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <textarea id="custAddress" rows="3" placeholder="House no, street, landmark, city..."></textarea>
+                </div>
+                <button class="action-btn" id="submitOrderBtn" onclick="submitOrderToGoogleSheets()">Order Place</button>
+            </div>
+
+            <!-- 3. Invoice View -->
+            <div id="invoiceBody" style="display: none;">
+                <div id="invoiceSection" class="invoice-box">
+                    <div class="invoice-header">
+                        <h2>Shiv Kirana Store</h2>
+                        <p>Wholesale & Retail Grocery Merchant, Bilaspur (C.G.)</p>
+                        <p>Mob. 9876543210 | Email: support@shivkirana.com</p>
+                    </div>
+                    <div class="invoice-details" id="invoiceCustomerDetails">
+                        <!-- Dynamic details -->
+                    </div>
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceTableBody">
+                            <!-- Dynamic items -->
+                        </tbody>
+                    </table>
+                    <div class="invoice-total" id="invoiceTotalDisplay">Total Payable: ₹0 (COD)</div>
+                    <div style="font-size: 11px; text-align: center; color: #666; margin-bottom: 15px;">
+                        * Order successfully placed! Pay cash upon delivery. Thank you!
+                    </div>
+                </div>
+
+                <div class="print-download-btns">
+                    <button class="action-btn" onclick="downloadPDF()" style="background-color: #232f3e; color: white;">📥 Download PDF / Print</button>
+                    <button class="action-btn" onclick="resetStore()" style="background-color: #e7e8ea; color: #111;">Start New Order</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Shiv Kirana Store. All rights reserved.</p>
+        <p>For booking and support | 100% Cash on Delivery available</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        const products = [
+            { id: 1, name: "Aashirvaad Atta", category: "Dal", weight: "10 kg", price: 420, img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=300&q=80" },
+            { id: 2, name: "Basmati Premium Rice", category: "Dal", weight: "5 kg", price: 550, img: "https://images.unsplash.com/photo-1550989460-0adf9ea622e2?auto=format&fit=crop&w=300&q=80" },
+            { id: 3, name: "Fortune Soybean Oil", category: "Oil", weight: "1 L", price: 145, img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=300&q=80" },
+            { id: 4, name: "Arhar Dal (Toor)", category: "Dal", weight: "1 kg", price: 150, img: "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=300&q=80" },
+            { id: 5, name: "Tata Salt (Iodized)", category: "Oil", weight: "1 kg", price: 28, img: "https://images.unsplash.com/photo-1518110925495-5fe2c2d6b6bf?auto=format&fit=crop&w=300&q=80" },
+            { id: 6, name: "Sugar Pure", category: "Dal", weight: "1 kg", price: 44, img: "https://images.unsplash.com/photo-1581441363689-1ed3d4cc5414?auto=format&fit=crop&w=300&q=80" },
+            { id: 7, name: "Spice Combo Pack", category: "Oil", weight: "400 g", price: 199, img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=300&q=80" },
+            { id: 8, name: "Bisleri Drinking Water", category: "Snacks", weight: "5 L", price: 70, img: "https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=300&q=80" },
+            { id: 9, name: "Dant Kanti Toothpaste", category: "Household", weight: "200 g", price: 95, img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=300&q=80" },
+            { id: 10, name: "Surf Excel Washing Powder", category: "Household", weight: "1 kg", price: 130, img: "https://images.unsplash.com/photo-1585832770485-e6f046b40546?auto=format&fit=crop&w=300&q=80" }
+        ];
+
+        let cart = [];
+
+        function displayProducts(itemsToDisplay) {
+            const grid = document.getElementById("productGrid");
+            grid.innerHTML = "";
+            if(itemsToDisplay.length === 0) {
+                grid.innerHTML = "<p style='grid-column:1/-1; text-align:center; padding:30px;'>No products found!</p>";
+                return;
+            }
+            itemsToDisplay.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card" id="prod-card-${p.id}">
+                        <div>
+                            <img src="${p.img}" alt="${p.name}" class="product-img" id="img-${p.id}">
+                            <div class="product-title">${p.name}</div>
+                            <div class="product-weight">Weight: ${p.weight}</div>
+                        </div>
+                        <div>
+                            <div class="product-price">₹${p.price}</div>
+                            <button class="buy-btn" onclick="addToCart(event, ${p.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Add to Cart with Flying Image & Bounce Animation
+        function addToCart(event, id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if(existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            
+            updateCartCount();
+            triggerFlyAnimation(event, product.img);
+            showToast();
+        }
+
+        // Flying Animation Effect
+        function triggerFlyAnimation(event, imgSrc) {
+            const btn = event.target;
+            const btnRect = btn.getBoundingClientRect();
+            const cartIcon = document.getElementById('cartIcon').getBoundingClientRect();
+
+            const flyer = document.createElement('img');
+            flyer.src = imgSrc;
+            flyer.className = 'flying-img';
+            flyer.style.width = '40px';
+            flyer.style.height = '40px';
+            flyer.style.left = btnRect.left + 'px';
+            flyer.style.top = btnRect.top + 'px';
+
+            document.body.appendChild(flyer);
+
+            setTimeout(() => {
+                flyer.style.left = (cartIcon.left + 20) + 'px';
+                flyer.style.top = (cartIcon.top + 10) + 'px';
+                flyer.style.width = '15px';
+                flyer.style.height = '15px';
+                flyer.style.opacity = '0.5';
+            }, 50);
+
+            setTimeout(() => {
+                flyer.remove();
+            }, 850);
+        }
+
+        // Toast Notification Trigger
+        function showToast() {
+            const toast = document.getElementById("toast");
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        function updateQty(index, change) {
+            cart[index].qty += change;
+            if(cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartCount();
+            renderCartItems();
+        }
+
+        function updateCartCount() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const countBadge = document.getElementById("cartCount");
+            countBadge.innerText = totalCount;
+            
+            countBadge.classList.remove("bounce");
+            void countBadge.offsetWidth; 
+            countBadge.classList.add("bounce");
+        }
+
+        function openCartModal() {
+            document.getElementById("cartModal").style.display = "flex";
+            document.getElementById("cartBody").style.display = "block";
+            document.getElementById("checkoutBody").style.display = "none";
+            document.getElementById("invoiceBody").style.display = "none";
+            document.getElementById("modalTitle").innerText = "Your Shopping Cart";
+            renderCartItems();
+        }
+
+        function closeCartModal() {
+            document.getElementById("cartModal").style.display = "none";
+        }
+
+        function renderCartItems() {
+            const list = document.getElementById("cartItemsList");
+            list.innerHTML = "";
+            if(cart.length === 0) {
+                list.innerHTML = "<p style='text-align:center; color:#666; padding: 20px;'>Your cart is empty.</p>";
+                document.getElementById("cartTotalDisplay").innerText = "Total Amount: ₹0";
+                return;
+            }
+            let total = 0;
+            cart.forEach((item, index) => {
+                let itemTotal = item.price * item.qty;
+                total += itemTotal;
+                list.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <b>${item.name}</b><br><small style="color:#666;">${item.weight} | ₹${item.price} each</small>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+                                <span style="font-weight:bold; min-width:20px; text-align:center;">${item.qty}</span>
+                                <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                            </div>
+                            <span style="font-weight:bold; min-width:55px; text-align:right;">₹${itemTotal}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById("cartTotalDisplay").innerText = "Total Amount: ₹" + total;
+        }
+
+        function proceedToCheckout() {
+            if(cart.length === 0) {
+                alert("Please add items to your cart first!");
+                return;
+            }
+            document.getElementById("cartBody").style.display = "none";
+            document.getElementById("checkoutBody").style.display = "block";
+            document.getElementById("modalTitle").innerText = "Delivery Details (Cash on Delivery)";
+        }
+
+        // GOOGLE FORMS AUTO-SUBMISSION TO GOOGLE SHEETS
+        function submitOrderToGoogleSheets() {
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const address = document.getElementById("custAddress").value.trim();
+
+            if(!name || !phone || !address) {
+                alert("Please fill in all details (name, phone, address) correctly!");
+                return;
+            }
+
+            const invoiceNo = "SK-" + Math.floor(100000 + Math.random() * 900000);
+            const currentDate = new Date().toLocaleDateString();
+            const paymentMode = "Cash on Delivery (COD)";
+            let grandTotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            // आइटम्स की लिस्ट फॉर्मेट करना (बिना Total के)
+            let itemsFormatted = cart.map((item, idx) => `${idx + 1}. ${item.name} (${item.weight}) | Qty: ${item.qty} | ₹${item.price}`).join("\n");
+
+            // Google Form URL with your specific Entry IDs
+            let formURL = `https://docs.google.com/forms/d/e/1FAIpQLSeRHOVHMX-oAfueslC72Nc1FYY3yRC8wgxzgG16pi--g1olGg/formResponse?` +
+                `entry.1874042317=` + encodeURIComponent(invoiceNo) + `&` +
+                `entry.1079214358=` + encodeURIComponent(currentDate) + `&` +
+                `entry.1612544334=` + encodeURIComponent(name) + `&` +
+                `entry.1051776436=` + encodeURIComponent(phone) + `&` +
+                `entry.1844315062=` + encodeURIComponent(address) + `&` +
+                `entry.683816878=` + encodeURIComponent(paymentMode) + `&` +
+                `entry.1876432632=` + encodeURIComponent(itemsFormatted) + `&` +
+                `entry.1627316822=` + encodeURIComponent(grandTotal);
+
+            // Background submission using fetch (no-cors mode)
+            fetch(formURL, { method: "POST", mode: "no-cors" }).then(() => {
+                console.log("Order saved to backend successfully.");
+            }).catch(error => {
+                console.log("Error:", error);
+            });
+
+            generateInvoiceView(invoiceNo, currentDate, name, phone, address, grandTotal, paymentMode);
+        }
+
+        function generateInvoiceView(invoiceNo, currentDate, name, phone, address, grandTotal, paymentMode) {
+            document.getElementById("invoiceCustomerDetails").innerHTML = `
+                <p><b>Order ID / Invoice No:</b> ${invoiceNo}</p>
+                <p><b>Date:</b> ${currentDate}</p>
+                <p><b>Customer Name:</b> ${name}</p>
+                <p><b>Mobile Number:</b> ${phone}</p>
+                <p><b>Delivery Address:</b> ${address}</p>
+                <p><b>Payment Mode:</b> ${paymentMode}</p>
+            `;
+
+            let tableBody = "";
+            cart.forEach((item, idx) => {
+                let sub = item.price * item.qty;
+                tableBody += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td>${item.name} (${item.weight})</td>
+                        <td>${item.qty}</td>
+                        <td>₹${item.price}</td>
+                        <td>₹${sub}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById("invoiceTableBody").innerHTML = tableBody;
+            document.getElementById("invoiceTotalDisplay").innerText = "Total Payable: ₹" + grandTotal + " (" + paymentMode + ")";
+
+            document.getElementById("checkoutBody").style.display = "none";
+            document.getElementById("invoiceBody").style.display = "block";
+            document.getElementById("modalTitle").innerText = "Order Invoice / Bill";
+        }
+
+        function downloadPDF() {
+            const invoiceHTML = document.getElementById('invoiceSection').innerHTML;
+            const printWindow = window.open('', '_blank', 'height=700,width=700');
+
+            printWindow.document.write('<html><head><title>Invoice - Shiv Kirana Store</title>');
+            printWindow.document.write('<style>');
+            printWindow.document.write('body { font-family: Arial, sans-serif; padding: 20px; color: #333; background: #fff; }');
+            printWindow.document.write('.invoice-header { text-align: center; border-bottom: 2px dashed #ccc; padding-bottom: 10px; margin-bottom: 15px; }');
+            printWindow.document.write('.invoice-header h2 { color: #131921; margin-bottom: 4px; }');
+            printWindow.document.write('.invoice-details { margin-bottom: 15px; font-size: 14px; }');
+            printWindow.document.write('.invoice-details p { margin: 3px 0; }');
+            printWindow.document.write('.invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }');
+            printWindow.document.write('.invoice-table th, .invoice-table td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; font-size: 13px; }');
+            printWindow.document.write('.invoice-table th { background-color: #f1f3f4; }');
+            printWindow.document.write('.invoice-total { text-align: right; font-size: 16px; font-weight: bold; margin-bottom: 20px; }');
+            printWindow.document.write('</style>');
+            printWindow.document.write('</head><body>');
+            printWindow.document.write(invoiceHTML);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+
+            printWindow.onload = function () {
+                printWindow.focus();
+                printWindow.print();
+            };
+        }
+
+        function resetStore() {
+            cart = [];
+            updateCartCount();
+            closeCartModal();
+        }
+
+        function filterCategory(cat) {
+            if(cat === 'All') {
+                document.getElementById("categoryTitle").innerText = "Popular Groceries";
+                displayProducts(products);
+            } else {
+                let filtered = products.filter(p => p.category === cat);
+                document.getElementById("categoryTitle").innerText = "Category Results (" + cat + ")";
+                displayProducts(filtered);
+            }
+        }
+
+        function filterProducts() {
+            let query = document.getElementById("searchInput").value.toLowerCase();
+            let filtered = products.filter(p => p.name.toLowerCase().includes(query));
+            displayProducts(filtered);
+        }
+
+        displayProducts(products);
+    </script>
+</body>
+</html>
