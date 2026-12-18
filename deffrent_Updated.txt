@@ -1,0 +1,67 @@
+Sub deffrent_Updated()
+    Dim ws As Worksheet
+    Dim lastRowO As Long
+    Dim lastRowT As Long
+    Dim lastRow As Long
+    Dim rngQ As Range
+    Dim rngT As Range
+    Dim fc As FormatCondition
+    
+    Set ws = ActiveSheet
+    
+    Application.ScreenUpdating = False
+    Application.DisplayAlerts = False
+    On Error GoTo CleanUp
+    
+    ' ???? O ?? ????? ??? ??? ?? ???????
+    lastRowO = ws.Cells(ws.Rows.Count, "O").End(xlUp).Row
+    If lastRowO < 1 Then lastRowO = 1
+    
+    ' 1. ???? O ?? ?????? ?? Q1 ??? ????? ????
+    Application.CutCopyMode = False
+    ws.Range("O1:O" & lastRowO).Copy
+    ws.Range("Q1").PasteSpecial Paste:=xlPasteValues, Operation:=xlNone, _
+                                SkipBlanks:=False, Transpose:=False
+    Application.CutCopyMode = False
+    
+    ' 2. "/" ?? ???? ?? Text to Columns (Q ?? ??? ???? ??? ?????, ???? Q ?? R)
+    Set rngQ = ws.Range("Q1:Q" & lastRowO)
+    rngQ.TextToColumns Destination:=ws.Range("Q1"), DataType:=xlDelimited, _
+                       TextQualifier:=xlDoubleQuote, ConsecutiveDelimiter:=False, _
+                       Tab:=True, Semicolon:=False, Comma:=False, Space:=False, _
+                       Other:=True, OtherChar:="/", _
+                       FieldInfo:=Array(Array(1, 1), Array(2, 1)), _
+                       TrailingMinusNumbers:=True
+    
+    ' Text to Columns ?? ??? Q ?? R ??? ?? ?? ?? ???? ???? ?? ??? ??, ???? ?? ????? ?? ???????
+    lastRow = ws.Cells(ws.Rows.Count, "Q").End(xlUp).Row
+    lastRowT = ws.Cells(ws.Rows.Count, "R").End(xlUp).Row
+    If lastRowT > lastRow Then lastRow = lastRowT
+    If lastRow < 1 Then lastRow = 1
+    
+    ' 3. ???? T ??? ????? ?? ?? ????? ?? ????????? (=RC[-1]=RC[-2]) ????? ?? T1 ?? "same" ?????
+    Set rngT = ws.Range("T1:T" & lastRow)
+    rngT.FormulaR1C1 = "=RC[-1]=RC[-2]"
+    ws.Range("T1").Value = "same"
+    
+    ' 4. ????? ??? ???? T ?? "Cell Value contains 'false'" (???? ???) Conditional Formatting ?????
+    ws.Columns("T:T").FormatConditions.Delete
+    Set fc = ws.Columns("T:T").FormatConditions.Add( _
+                 Type:=xlTextString, _
+                 String:="false", _
+                 TextOperator:=xlContains)
+    fc.SetFirstPriority
+    fc.Interior.Color = vbYellow
+    fc.StopIfTrue = False
+    
+    ws.Columns("T:T").Select
+
+CleanUp:
+    Application.CutCopyMode = False
+    Application.ScreenUpdating = True
+    Application.DisplayAlerts = True
+    If Err.Number <> 0 Then
+        MsgBox "Error " & Err.Number & ": " & Err.Description, vbExclamation
+    End If
+End Sub
+

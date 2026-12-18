@@ -1,0 +1,61 @@
+
+Sub InsertMissingNumbers()
+
+    Dim ws As Worksheet
+    Dim i As Long, j As Long
+    Dim lastRow As Long
+    Dim prefix As String
+    Dim currentNo As Long
+    Dim nextNo As Long
+    Dim missingCount As Long
+    Dim currentText As String
+    Dim nextText As String
+
+    Set ws = ActiveSheet
+
+    lastRow = ws.Cells(ws.Rows.Count, "O").End(xlUp).Row
+
+    For i = lastRow - 1 To 1 Step -1
+
+        currentText = Trim(CStr(ws.Cells(i, "O").Value))
+        nextText = Trim(CStr(ws.Cells(i + 1, "O").Value))
+
+        If InStr(currentText, "/") > 0 And _
+           InStr(nextText, "/") > 0 Then
+
+            If Left(currentText, InStr(currentText, "/") - 1) = _
+               Left(nextText, InStr(nextText, "/") - 1) Then
+
+                prefix = Left(currentText, InStr(currentText, "/") - 1)
+
+                currentNo = Val(Mid(currentText, InStr(currentText, "/") + 1))
+                nextNo = Val(Mid(nextText, InStr(nextText, "/") + 1))
+
+                missingCount = nextNo - currentNo - 1
+
+                If missingCount > 0 Then
+
+                    ws.Rows(i + 1).Resize(missingCount).Insert
+
+                    For j = 1 To missingCount
+
+                        ws.Cells(i + j, "O").NumberFormat = "@"
+                        ws.Cells(i + j, "O").Value = prefix & "/" & (currentNo + j)
+
+                        ws.Cells(i + j, "O").Interior.Color = RGB(255, 255, 0)
+
+                    Next j
+
+                End If
+
+            End If
+
+        End If
+
+    Next i
+
+    MsgBox "Missing Numbers Inserted Successfully!"
+
+End Sub
+
+

@@ -1,0 +1,84 @@
+Sub firstmis_Updated()
+    Dim ws As Worksheet
+    Dim currReg As Range
+    Dim lastRow As Long
+    Dim headerRow As Long
+    Dim dataStartRow As Long
+    Dim rngAll As Range
+    Dim rngJ As Range
+    Dim visCells As Range
+    
+    Set ws = ActiveSheet
+    headerRow = 1
+    dataStartRow = 2
+    
+    Application.ScreenUpdating = False
+    Application.DisplayAlerts = False
+    
+    On Error GoTo CleanUp
+    
+    If ws.AutoFilterMode Then ws.AutoFilterMode = False
+    ws.Sort.SortFields.Clear
+    
+    Set currReg = ws.Range("A" & headerRow).CurrentRegion
+    lastRow = currReg.Row + currReg.Rows.Count - 1
+    
+    If lastRow < dataStartRow Then
+        MsgBox "???? ?? ???? ?????", vbInformation
+        GoTo CleanUp
+    End If
+    
+    Set rngAll = ws.Range("A" & headerRow & ":P" & lastRow)
+    
+    With ws.Range("O" & dataStartRow & ":O" & lastRow)
+        .FormatConditions.Delete
+        .FormatConditions.AddUniqueValues
+        With .FormatConditions(.FormatConditions.Count)
+            .DupeUnique = xlDuplicate
+            .SetFirstPriority
+            .Font.Color = -16383844
+            .Font.TintAndShade = 0
+            .Interior.PatternColorIndex = xlAutomatic
+            .Interior.Color = 13551615
+            .Interior.TintAndShade = 0
+            .StopIfTrue = False
+        End With
+    End With
+    
+    rngAll.AutoFilter
+    With ws.AutoFilter.Sort
+        .SortFields.Clear
+        .SortFields.Add2 Key:=ws.Range("O" & headerRow & ":O" & lastRow), _
+                         SortOn:=xlSortOnValues, _
+                         Order:=xlAscending, _
+                         DataOption:=xlSortNormal
+        .Header = xlYes
+        .MatchCase = False
+        .Orientation = xlTopToBottom
+        .SortMethod = xlPinYin
+        .Apply
+    End With
+    
+    rngAll.AutoFilter Field:=15, Criteria1:=RGB(255, 199, 206), Operator:=xlFilterCellColor
+    
+    Set rngJ = ws.Range("J" & dataStartRow & ":J" & lastRow)
+    
+    On Error Resume Next
+    Set visCells = rngJ.SpecialCells(xlCellTypeVisible)
+    On Error GoTo CleanUp
+    
+    If Not visCells Is Nothing Then
+        visCells.FormulaR1C1 = "=RC[-1]-RC[-2]"
+        visCells.NumberFormat = "[h]:mm:ss"
+    End If
+    
+    ws.Range("A" & headerRow).Select
+
+CleanUp:
+    Application.ScreenUpdating = True
+    Application.DisplayAlerts = True
+    If Err.Number <> 0 Then
+        MsgBox "Error " & Err.Number & ": " & Err.Description, vbExclamation
+    End If
+End Sub
+
